@@ -1,0 +1,152 @@
+{
+  "description": "Common properties and references available on Wwise objects. These are accessors usable in WAQL queries and WAAPI return options.",
+  "references": {
+    "part_0":{
+      "appliesTo": "All type of objects.",
+      "content": {
+        "children": "Returns the direct children of the object.",
+        "parent": "Returns the direct parent.",
+        "ancestors": "Returns all ancestor objects recursively (does not include the current object).",
+        "descendants": "Returns all descendant objects recursively (does not include the current object).",
+        "this": "Returns the current object itself.",
+        "referencesTo": "Returns all objects that reference the current object.",
+        "owner": "Returns the owner of the object. Only Custom objects defined inside other objects have an owner.",
+        "workunit": "Returns the Work Unit that stores the current object.",
+        "randomizer(\"PROPERTY_NAME\")": "Returns the randomizer object for the specified property. Sub-properties: min, max, enabled."
+      }
+    },
+    "part_1":{
+      "appliesTo": "Actor-Mixer Hierarchy, Interactive-Music Hierarchy and Event objects.",
+      "content": {
+        "maxDurationSource": "Returns the AudioSource object with the maximum playback duration among all descendants, containing id and duration value",
+        "maxDurationSourceObject": "Returns the AudioSource object with the maximum playback duration among all descendants, containing id and name",
+        "maxRadiusAttenuation": "Returns the Attenuation object with the maximum radius distance among all descendants, containing id and radius value",
+        "maxRadiusAttenuationObject": "Returns the Attenuation object with the maximum radius distance among all descendants, containing id and name"
+      }
+    },
+    "part_2":{
+      "appliesTo": "AudioSource objects.",
+      "content": {
+        "audioSourceLanguage": "Returns the language object used for the current Audio Source."
+      }
+    },
+    "part_3":{
+      "appliesTo": "SwitchContainer objects.",
+      "content": {
+        "switchContainerChildContext": "Returns the Switch Container context object."
+      }
+    },
+    "part_4":{
+      "appliesTo": "Objects that support Positioning",
+      "content": {
+        "panner": "Returns the Speaker Panner object, containing id."
+      }
+    }
+  },
+
+  "properties": {
+    "part_0": {
+      "appliesTo": "All type of objects.",
+      "content": {
+        "id": { "type": "string", "description": "Object ID, e.g. \"{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}\"." },
+        "shortId": { "type": "integer", "description": "The 32-bit short ID used by the sound engine." },
+        "name": { "type": "string", "description": "The name of the object." },
+        "path": { "type": "string", "description": "The project path within Wwise, including the category (top-level folder)." },
+        "type": { "type": "string", "description": "The object type, e.g. \"Sound\", \"Event\", \"Bus\"." },
+        "nodeType": { "type": "string", "description": "The node type as a string, e.g. \"Sound SFX\", \"Sound Voice\"." },
+        "classId": { "type": "integer", "description": "A numeric value representing the object type and plugin type." },
+        "category": { "type": "string", "description": "The top-level folder name, e.g. \"Actor-Mixer Hierarchy\", \"Events\", \"Master-Mixer Hierarchy\"." },
+        "notes": { "type": "string", "description": "The notes (comments) of the object." },
+        "activeSource": { "type": "string", "description": "The active audio source associated with a Sound object." },
+        "pluginName": { "type": "string", "description": "The vendor-provided plugin name. Applies to Effect, Source, AudioDevice, and Metadata objects." },
+        "filePath": { "type": "string", "description": "The absolute file path of the .wwu or .wproj file associated with the Work Unit or project." },
+        "isPlayable": { "type": "boolean", "description": "True if the object can be played in the Transport or within an Event." },
+        "childrenCount": { "type": "integer", "description": "The number of direct children of the object." },
+        "isExplicitMute": { "type": "boolean", "description": "True if the object is explicitly muted." },
+        "isExplicitSolo": { "type": "boolean", "description": "True if the object is explicitly soloed." },
+        "isImplicitMute": { "type": "boolean", "description": "True if the object is implicitly muted (due to another object being soloed or muted)." },
+        "isImplicitSolo": { "type": "boolean", "description": "True if the object is implicitly soloed (due to another object being soloed or muted)." },
+        "isIncluded": { "type": "boolean", "description": "True if the object is included. If any ancestor is excluded, the object is also excluded." },
+        "stateProperties": { "type": "list", "description": "Properties used for states (visible columns selected in the object's States tab)." },
+        "stateGroups": { "type": "list", "description": "State groups used for states (groups added in the object's States tab)." }  
+      }
+    },
+    "part_1": {
+      "appliesTo": "Sound, AudioSource",
+      "content": {
+        "originalFilePath": { "type": "string", "description": "Absolute path to the original file." },
+        "loudness": { "type": "dict", "description": "Integrated loudness measurement, or momentary max measurement in LUFS for the associated audio file, contains integrated (float) and momentaryMax (float)" },
+        "audioSourceTrimValues": { "type": "dict", "description": "Start and end point of the trimmed audio source time range, contains trimBegin (float) and trimEnd (float)" }
+      }
+    },
+    "part_2": {
+      "appliesTo": "Sound, AudioSource, MusicClip, PluginMedia",
+      "content": {
+        "originalRelativeFilePath": { "type": "string", "description": "Path to the original file, relative to the project's Originals folder." },
+        "originalTotalChannelCount": { "type": "integer", "description": "Total number of channels in the original file." },
+        "originalNormalChannelCount": { "type": "integer", "description": "Number of channels in the default plane." },
+        "originalHeightChannelCount": { "type": "integer", "description": "Number of channels in the height plane." },
+        "originalLFEChannelCount": { "type": "integer", "description": "Number of low-frequency channels." },
+        "originalAnonymousChannelCount": { "type": "integer", "description": "Number of anonymous channels." },
+        "originalChannelConfig": { "type": "string", "description": "Channel configuration string, e.g. \"7.1.4\"." },
+        "originalChannelMask": { "type": "integer", "description": "Channel configuration mask." },
+        "originalSampleRate": { "type": "integer", "description": "Sample rate of the original file, e.g. 48000." },
+        "originalBitDepth": { "type": "integer", "description": "Bit depth of the original file, e.g. 16." },
+        "originalFileSize": { "type": "integer", "description": "Size in bytes of the original file." },
+        "originalDataSize": { "type": "integer", "description": "Size in bytes of the original file's data." },
+        "originalSampleCount": { "type": "integer", "description": "Number of samples in the original file." },
+        "originalDuration": { "type": "number", "description": "Duration in seconds of the original file (does not include trims)." },
+        "originalCodec": { "type": "string", "description": "Codec of the original file, e.g. \"PCM\"." },
+        "convertedFilePath": { "type": "string", "description": "Absolute path to the converted file." },
+        "convertedTotalChannelCount": { "type": "integer", "description": "Total number of channels in the converted file." },
+        "convertedNormalChannelCount": { "type": "integer", "description": "Number of channels in the default plane." },
+        "convertedHeightChannelCount": { "type": "integer", "description": "Number of channels in the height plane." },
+        "convertedLFEChannelCount": { "type": "integer", "description": "Number of low-frequency channels." },
+        "convertedAnonymousChannelCount": { "type": "integer", "description": "Number of anonymous channels." },
+        "convertedChannelConfig": { "type": "string", "description": "Channel configuration string, e.g. \"7.1.4\"." },
+        "convertedChannelMask": { "type": "integer", "description": "Channel configuration mask." },
+        "convertedSampleRate": { "type": "integer", "description": "Sample rate of the converted file." },
+        "convertedBitDepth": { "type": "integer", "description": "Bit depth of the converted file." },
+        "convertedFileSize": { "type": "integer", "description": "Size in bytes of the converted file." },
+        "convertedDataSize": { "type": "integer", "description": "Size in bytes of the converted file's data." },
+        "convertedSampleCount": { "type": "integer", "description": "Number of samples in the converted file." },
+        "convertedDuration": { "type": "number", "description": "Duration in seconds of the converted file (does not include trims)." },
+        "convertedCodec": { "type": "string", "description": "Codec of the converted file, e.g. \"Vorbis\"." }
+      }
+    },
+    "part_3": {
+      "appliesTo": "WorkUnit",
+      "content": {
+        "workunitIsDefault": { "type": "boolean", "description": "True if the Work Unit is the Default Work Unit for its category." },
+        "workunitType": { "type": "string", "description": "The Work Unit type: \"nestedFile\", \"rootFile\" (for contained Work Units), or \"folder\" (for Physical Folders)." },
+        "workunitIsDirty": { "type": "boolean", "description": "True if the Work Unit has unsaved changes." }
+      }
+    },
+    "part_4": {
+      "appliesTo": "Effect Slot, Event, Action",
+      "content": {
+        "validity": { "type": "dict", "description": "Validity status with fields: isValid (boolean), details (string), severity (string)." }  
+      }
+    },
+    "part_5": {
+      "appliesTo": "SoundBank",
+      "content": {
+        "soundbankBnkFilePath": { "type": "string", "description": "Absolute path to the generated .bnk file." }
+      }
+    },
+    "part_6": {
+      "appliesTo": "Objects that can contain AudioSource objects (directly or via descendants)",
+      "content": {
+        "duration": { "type": "dict", "description": "Minimum possible playback duration in seconds, contains min (float), max (float) and type(Infinite, Mixed, OneShot, Unknown)" }
+      }
+    },
+    "part_7": {
+      "appliesTo": "AudioSource, MidiFileSource, PluginMediaSource",
+      "content": {
+        "mediaId": { "type": "integer", "description": "Unique value used by the sound engine to identify the file." },
+        "conversionHash": { "type": "integer", "description": "Hash of everything affecting the file's conversion (Conversion ShareSet, Source Editor edits, etc.)." },
+        "contentHash": { "type": "string", "description": "Hash combining conversionHash and the original file's content hash." }
+      }
+    }
+  }
+}

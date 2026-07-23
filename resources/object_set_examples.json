@@ -1,0 +1,447 @@
+{
+    "examples of objects dict": [
+        {
+            "description": "Set the RTPC list and RTPC item's curve of Sound object",
+            "args": {
+                "objects": [
+                    {
+                        "object": "\\Actor-Mixer Hierarchy\\Ambience\\Amb\\Amb_Global\\Amb_None",
+                        "@RTPC": [
+                            {
+                                "name": "rtpc_test",
+                                "type": "RTPC",
+                                "@ControlInput": "\\Game Parameters\\Ambience\\Amb_Special_Mus",
+                                "@PropertyName": "Volume",
+                                "@Curve": {
+                                    "type": "Curve",
+                                    "points": [
+                                        {
+                                            "x": 0,
+                                            "y": -200,
+                                            "shape": "Linear"
+                                        },
+                                        {
+                                            "x": 100,
+                                            "y": 10,
+                                            "shape": "Linear"
+                                        }
+                                    ]
+                                }
+                            }
+                        ]
+                    }
+                ],
+                "return_options": {
+                    "return": ["id", "name", "path", "type"]
+                }
+            },
+            "returns":{"objects": [{"id": "{9FF7F00A-F378-463D-AB6C-992D8ADCFAB7}", "name": "Amb_None", "@RTPC": [{"id": "{BE88BE51-5CC3-47F0-824B-C08F5259BED6}", "name": "rtpc_test", "type": "RTPC", "path": "\\Actor-Mixer Hierarchy\\Ambience\\Amb\\Amb_Global\\Amb_None\\rtpc_test"}]}]}
+        },
+        {
+            "description": "Set the Attenuation reference of the Sound object, meanwhile, set the RTPC list and RTPC item's curve of the Attenuation",
+            "args": {
+                "objects": [
+                    {
+                        "object": "\\Actor-Mixer Hierarchy\\Ambience\\Amb\\Amb_Global\\Amb_None",
+                        "name": "New_ambience_Name",
+                        "@OverridePositioning": true,
+                        "@EnableAttenuation": true,
+                        "@Attenuation": {
+                            "type": "Attenuation",
+                            "name": "Att_Amb_Cls_Fountain002",
+                            "@RTPC": [
+                                {
+                                    "type": "RTPC",
+                                    "name": "rtpc_test",
+                                    "@ControlInput": "\\Game Parameters\\Ambience\\Amb_Special_Mus",
+                                    "@PropertyName": "ConeLowPassFilterValue",
+                                    "@Curve": {
+                                        "type": "Curve",
+                                        "points": [
+                                            {
+                                                "x": 0,
+                                                "y": -200,
+                                                "shape": "Linear"
+                                            },
+                                            {
+                                                "x": 100,
+                                                "y": 10,
+                                                "shape": "Linear"
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ],
+                "return_options": {
+                    "return": ["id", "name", "path", "type"]
+                }
+            },
+            "returns": {"objects": [{"id": "{9FF7F00A-F378-463D-AB6C-992D8ADCFAB7}", "name": "New_ambience_Name", "@Attenuation": {"id": "{20908909-0426-49A4-B6C2-DB9923D4DCA3}", "name": "Att_Amb_Cls_Fountain002", "type": "Attenuation", "path": "Att_Amb_Cls_Fountain002", "@RTPC": [{"id": "{99D5745C-3A70-496F-AE19-2F463DEC7CAF}", "name": "rtpc_test", "type": "RTPC", "path": "Att_Amb_Cls_Fountain002\\rtpc_test"}]}}]}
+        },
+        {
+            "description": "Set the Curve of the object",
+            "args": {
+                "objects": [
+                    {
+                        "object": "{99D5745C-3A70-496F-AE19-2F463DEC7CAF}",
+                        "@Curve": {
+                            "type": "Curve",
+                            "points": [
+                                {
+                                    "x": 0,
+                                    "y": -200,
+                                    "shape": "Linear"
+                                },
+                                {
+                                    "x": 100,
+                                    "y": 10,
+                                    "shape": "Linear"
+                                }
+                            ]
+                        }
+                    }
+                ],
+                "return_options": {
+                    "return": ["id", "name", "path", "type"]
+                }
+            },
+            "returns":{}
+        },
+        {
+            "description": "Create a Music Switch Container, a Music Playlist Container, a Music Segment, and a Music Track with one imported WAV file.",
+            "args": {
+                "objects":[
+                    {
+                        "object": "\\Switches\\Default Work Unit",
+                        "children": [
+                            {
+                                "type": "SwitchGroup",
+                                "name": "MySwitchGroup",
+                                "children": [
+                                    {
+                                        "type": "Switch",
+                                        "name": "Switch1",
+                                        "children": []
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "object": "\\Interactive Music Hierarchy\\Default Work Unit",
+                        "children": [
+                            {
+                                "type": "MusicSwitchContainer",
+                                "name": "MyMusicSwitchContainer",
+                                "@Arguments": [
+                                    "\\Switches\\Default Work Unit\\MySwitchGroup"
+                                ],
+                                "@Entries": [
+                                    {
+                                        "type": "MultiSwitchEntry",
+                                        "name": "",
+                                        "@EntryPath": [
+                                            "\\Switches\\Default Work Unit\\MySwitchGroup\\Switch1"
+                                        ],
+                                        "@AudioNode": "\\Interactive Music Hierarchy\\Default Work Unit\\MyMusicSwitchContainer\\MyMusicPlaylistContainer",
+                                        "children": []
+                                    }
+                                ],
+                                "children": [
+                                    {
+                                        "type": "MusicPlaylistContainer",
+                                        "name": "MyMusicPlaylistContainer",
+                                        "@PlaylistRoot": {
+                                            "type": "MusicPlaylistItem",
+                                            "name": "",
+                                            "@LoopCount": 0,
+                                            "children": [
+                                                {
+                                                    "type": "MusicPlaylistItem",
+                                                    "name": "",
+                                                    "@Segment": "\\Interactive Music Hierarchy\\Default Work Unit\\MyMusicSwitchContainer\\MyMusicPlaylistContainer\\MySegment",
+                                                    "@PlaylistItemType": 1,
+                                                    "children": []
+                                                }
+                                            ]
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "MusicSegment",
+                                                "name": "MySegment",
+                                                "children": [
+                                                    {
+                                                        "type": "MusicTrack",
+                                                        "name": "MyMusicTrack",
+                                                        "import": {
+                                                            "files": [
+                                                                {
+                                                                    "audioFile": "C:\\Users\\XINDONG\\Desktop\\SFX_400.wav"
+                                                                }
+                                                            ]
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "return_options": {
+                    "return": ["id", "name", "path", "type"]
+                }
+            },
+            "returns":{"objects": [{"id": "{589A282B-4ADF-46B4-B1EF-E266C47BA94F}", "name": "Default Work Unit", "children": [{"id": "{A8804289-20F7-4FCB-82F9-EC075039BF83}", "name": "MySwitchGroup", "type": "SwitchGroup", "path": "\\Switches\\Default Work Unit\\MySwitchGroup", "children": [{"id": "{DA7CE68E-B940-445A-8A20-16860D5D62F2}", "name": "Switch1", "type": "Switch", "path": "\\Switches\\Default Work Unit\\MySwitchGroup\\Switch1"}]}]}, {"id": "{CDD262D6-ABD6-4828-981C-A3E73E9025A1}", "name": "Default Work Unit", "children": [{"id": "{1EBF149F-609B-40EB-A940-2174D05B1903}", "name": "MyMusicSwitchContainer", "type": "MusicSwitchContainer", "path": "\\Interactive Music Hierarchy\\Default Work Unit\\MyMusicSwitchContainer", "children": [{"id": "{B60F46FF-F2B8-4B96-9A34-A53876443AA3}", "name": "MyMusicPlaylistContainer", "type": "MusicPlaylistContainer", "path": "\\Interactive Music Hierarchy\\Default Work Unit\\MyMusicSwitchContainer\\MyMusicPlaylistContainer", "children": [{"id": "{E8722D91-A7E1-4F5B-8BD0-4099F531F95D}", "name": "MySegment", "type": "MusicSegment", "path": "\\Interactive Music Hierarchy\\Default Work Unit\\MyMusicSwitchContainer\\MyMusicPlaylistContainer\\MySegment", "children": [{"id": "{7875C75B-74F7-4F48-8ABF-D94821573AC0}", "name": "MyMusicTrack", "type": "MusicTrack", "path": "\\Interactive Music Hierarchy\\Default Work Unit\\MyMusicSwitchContainer\\MyMusicPlaylistContainer\\MySegment\\MyMusicTrack", "import": {"objects": [{"id": "{C64A7451-2FEE-4E70-AE7E-93D64E0EBD0A}", "name": "SFX_400", "type": "AudioFileSource", "path": "\\Interactive Music Hierarchy\\Default Work Unit\\MyMusicSwitchContainer\\MyMusicPlaylistContainer\\MySegment\\MyMusicTrack\\SFX_400"}], "logs": []}}]}], "@PlaylistRoot": {"id": "{14191F27-A43C-414A-B104-1B0E802A3008}", "name": "", "type": "MusicPlaylistItem", "path": "[1. Sequence Continuous Group]", "children": [{"id": "{1D3A0528-C846-4D29-A0C2-18E1E1029DC6}", "name": "", "type": "MusicPlaylistItem", "path": "[1. Sequence Continuous Group]\\[1. MySegment]"}]}}], "@Entries": [{"id": "{8D6B0FDD-6218-4B3A-A0DE-D95E0B561A27}", "name": "", "type": "MultiSwitchEntry", "path": "\\Interactive Music Hierarchy\\Default Work Unit\\MyMusicSwitchContainer\\[Switch1 (MultiSwitchEntry)]", "@EntryPath": [{}]}], "@Arguments": [{}]}]}]}
+        },
+        {
+            "description": "Creating multiple child hierarchies of objects in batch",
+            "args": {
+                "objects": [
+                    {
+                        "object": "{7A12D08F-B0D9-4403-9EFA-2E6338C197C1}",
+                        "children": [
+                            {
+                                "type": "Sound",
+                                "name": "Boom"
+                            }
+                        ]
+                    },
+                    {
+                        "object": "\\Actor-Mixer Hierarchy\\Default Work Unit",
+                        "children": [
+                            {
+                                "type": "Folder",
+                                "name": "Guns"
+                            }
+                        ],
+                        "onNameConflict": "rename"
+                    },
+                    {
+                        "object": "\\Events\\Default Work Unit",
+                        "onNameConflict": "merge",
+                        "children": [
+                            {
+                                "type": "Folder",
+                                "name": "WAAPI",
+                                "children": [
+                                    {
+                                        "type": "Event",
+                                        "name": "Play_SFX",
+                                        "children": [
+                                            {
+                                                "name": "",
+                                                "type": "Action",
+                                                "@ActionType": 1,
+                                                "@Target": "\\Actor-Mixer Hierarchy\\Default Work Unit\\SFX"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "object": "{7A12D08F-B0D9-4403-9EFA-2E6338C197C1}",
+                        "children": [
+                            {
+                                "type": "RandomSequenceContainer",
+                                "name": "Boom",
+                                "@RandomOrSequence": 1,
+                                "children": [
+                                    {
+                                        "type": "Sound",
+                                        "name": "A"
+                                    },
+                                    {
+                                        "type": "Sound",
+                                        "name": "B"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "object": "\\Interactive Music Hierarchy\\Default Work Unit\\My Segment",
+                        "@Cues": [
+                            {
+                                "name": "My Music Cue",
+                                "type": "MusicCue",
+                                "@TimeMs": 1200,
+                                "@CueType": 2
+                            }
+                        ]
+                    }
+                ]
+            },
+            "returns": {
+                "objects": [
+                    {
+                        "id": "{7A12D08F-B0D9-4403-9EFA-2E6338C197C1}",
+                        "name": "Default Work Unit",
+                        "children": [
+                            {
+                                "id": "{66666666-7777-8888-9999-AAAAAAAAAAAA}",
+                                "name": "Boom"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "{7A12D08F-B0D9-4403-9EFA-2E6338C197C1}",
+                        "name": "Default Work Unit",
+                        "children": [
+                            {
+                                "id": "{66666666-7777-8888-9999-AAAAAAAAAAAA}",
+                                "name": "Guns"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "{C6C4338E-99E1-44C2-B881-F98612FEDF5F}",
+                        "name": "Default Work Unit",
+                        "children": [
+                            {
+                                "id": "{6114659F-9274-4031-B90E-F369568532E0}",
+                                "name": "WAAPI",
+                                "children": [
+                                    {
+                                        "id": "{F546017D-201A-49BD-8D4E-0A28F5DBB28D}",
+                                        "name": "Play_SFX",
+                                        "children": [
+                                            {
+                                                "id": "{400D0354-0FDB-48B4-B341-9DFA0B76078D}",
+                                                "name": ""
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "id": "{7A12D08F-B0D9-4403-9EFA-2E6338C197C1}",
+                        "name": "Default Work Unit",
+                        "children": [
+                            {
+                                "id": "{66666666-7777-8888-9999-AAAAAAAAAAAA}",
+                                "name": "Boom",
+                                "children": [
+                                    {
+                                        "id": "{46813545-2168-3547-8328-681AB678D6F5}",
+                                        "name": "A"
+                                    },
+                                    {
+                                        "id": "{68465134-2548-2377-3541-321354318ABD}",
+                                        "name": "B"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "id": "{9111F89B-8227-4766-9FEF-BBE6CE5B9F6E}",
+                        "name": "My Segment",
+                        "@Cues": [
+                            {
+                                "id": "{1629938A-24F7-451F-B01F-49F448CED8FF}",
+                                "name": "My Music Cue"
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "description": "Setting an effect plug-in",
+            "args": {
+                "objects": [
+                    {
+                        "object": "\\Actor-Mixer Hierarchy\\Default Work Unit\\MySound",
+                        "@Effects": [
+                            {
+                                "type": "EffectSlot",
+                                "name": "",
+                                "@Effect": {
+                                    "type": "Effect",
+                                    "name": "myCustomEffect",
+                                    "classId": 7733251,
+                                    "@PreDelay": 24,
+                                    "@RoomShape": 99
+                                }
+                            }
+                        ]
+                    }
+                ]
+            },
+            "returns": {
+                "objects": [
+                    {
+                        "id": "{5BA74442-2DEC-4370-AD70-97FC17EBF05D}",
+                        "name": "MySound",
+                        "@Effects": [
+                            {
+                                "id": "{3891F5A9-6DB9-4C26-A84C-03E93121DD76}",
+                                "name": "",
+                                "@Effect": {
+                                    "id": "{5B759989-53F7-4355-944D-C2C604927D18}",
+                                    "name": "myCustomEffect"
+                                }
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "description": "Create a Sound with Source Plug-in",
+            "args": {
+                "objects": [
+                    {
+                        "object": "\\Actor-Mixer Hierarchy\\Default Work Unit",
+                        "children": [
+                            {
+                                "type": "Sound",
+                                "name": "MySynthOne",
+                                "children": [
+                                    {
+                                        "type": "SourcePlugin",
+                                        "name": "SynthOne",
+                                        "classId": 9699330,
+                                        "@BaseFrequency": 100,
+                                        "@Osc1Waveform": 0,
+                                        "@Osc2Waveform": 1
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            "returns": {
+                "objects": [
+                    {
+                        "id": "{8D358F4E-6BF1-4C72-9EE7-5B1A53C69E1B}",
+                        "name": "Default Work Unit",
+                        "children": [
+                            {
+                                "id": "{32E53900-803E-4067-8F65-E32D8B32CCDB}",
+                                "name": "MySynthOne",
+                                "children": [
+                                    {
+                                        "id": "{0B743757-7744-4393-8E2A-D65793CDDD6D}",
+                                        "name": "SynthOne"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        }
+    ]
+}

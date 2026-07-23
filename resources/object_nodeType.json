@@ -1,0 +1,21 @@
+{
+    "description": "Valid nodeType tags for Wwise object creation.",
+    "list": [
+        "<Work Unit>",
+        "<Actor-Mixer>",
+        "<Virtual Folder>",
+        "<Physical Folder>",
+        "<Sound SFX>",
+        "<Sound Voice>",
+        "<Switch Container>",
+        "<Random Container>",
+        "<Sequence Container>",
+        "<Blend Container>",
+        "<Music Playlist Container>",
+        "<Music Switch Container>",
+        "<Music Segment>",
+        "<Music Track>",
+        "<Event>",
+        "<SoundBank>"
+    ]
+}

@@ -1,0 +1,16 @@
+[project]
+name = "wwise-mcp"
+version = "0.1.0"
+description = "Lightweight MCP server for Wwise Authoring API (WAAPI)"
+requires-python = ">=3.10"
+dependencies = [
+    "fastmcp",
+    "waapi-client",
+    "anyio",
+]
+
+[dependency-groups]
+# Build-time only tooling (installed by `uv sync`, not shipped as a runtime dep).
+dev = [
+    "pyinstaller",
+]

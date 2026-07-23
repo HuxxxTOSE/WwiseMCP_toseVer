@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "wwise-dev": {
+      "command": "C:/Users/huangyixin/.local/bin/uv.exe",
+      "args": [
+        "run",
+        "--directory",
+        "C:/Users/huangyixin/Documents/Code/WwiseMCP_dev",
+        "main.py"
+      ],
+      "env": {
+        "WWISE_WAAPI_TIMEOUT": "60.0"
+      }
+    }
+  }
+}

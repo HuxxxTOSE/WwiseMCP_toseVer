@@ -1,0 +1,33 @@
+# Python 缓存文件
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+
+# Python 虚拟环境
+.venv/
+venv/
+env/
+.env/
+.env
+
+# 构建产物 / 打包输出
+build/
+dist/
+*.egg-info/
+*.spec.bak
+
+# 日志
+*.log
+
+# IDE / 编辑器
+.idea/
+.vscode/
+*.swp
+
+# 操作系统
+.DS_Store
+Thumbs.db
+
+# 第三方参考文件(体积较大,不提交)
+References/

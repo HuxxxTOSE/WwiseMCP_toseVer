@@ -1,0 +1,11 @@
+# Python 缓存文件
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+
+# Python 虚拟环境
+.venv/
+venv/
+env/
+.env/

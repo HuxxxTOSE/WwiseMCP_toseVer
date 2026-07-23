@@ -1,0 +1,59 @@
+{
+    "description": "Valid query expressions for WAQL.",
+    "content": {
+        "Sources":{
+            "description": "Specify the starting point of the query.",
+            "queries": {
+                "$ from object \"<path>/<GUID>\"": "Return the specified object.",
+                "$ from type <type>": "Return all objects of the specified type.",
+                "$ from search \"<text>\"": "Return all objects containing the specified text or texts(space-separated).",
+                "$ form project": "Return all objects in the project."
+            },
+            "examples": [
+                "$ from object \"\\Actor-Mixer Hierarchy\\Default Work Unit\\Shot_01\"",
+                "$ from object \"{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}\"",
+                "$ from search \"gun\"",
+                "$ from search \"foot walk\""
+            ]
+        },
+        "Transforms": {
+            "description": "Change a sequence of objects into another one.",
+            "queries": {
+                "$ from XXX where <property> = <value(number/boolean)>": "Return the objects that match the specified condition.",
+                "$ from XXX where <property> = \"<value(string)>\"": "Return the objects that match the specified condition.",
+                "$ from XXX skip <number>": "Skip the first <number> objects and return the rest.",
+                "$ from XXX take <number>": "Take the first <number> objects and return them.",
+                "$ from XXX select <reference>": "Select the objects that match the specified reference.",
+                "$ from XXX orderby <property>": "Sort the objects by the specified property in ascending order.",
+                "$ from XXX orderby <property> reverse": "Sort the objects by the specified property in descending order."
+            },
+            "examples": [
+                "$ from search \"gun\" where volume = -0",
+                "$ from search \"gun\" where volume > -0",
+                "$ from search \"gun\" where notes = \"This is a gun\"",
+                "$ from object \"\\Actor-Mixer Hierarchy\" select descendants, this where name = \"Shot_01\"",
+                "$ from type Sound select parent.Attenuation",
+                "$ from type Sound orderby name",
+                "$ from type Sound where parent.childrenCount > 1 select descendants where audioSourceTrimValues.trimBegin > 0 where audioSourceTrimValues.trimEnd < 3.1"
+            ]
+        },
+        "Operators": {
+            "description": "Operators used in WAQL queries.",
+            "queries": {
+                "=": "Equal to",
+                "!=": "Not equal to",
+                ">": "Greater than",
+                "<": "Less than",
+                ">=": "Greater than or equal to",
+                "<=": "Less than or equal to",
+                "and": "Logical and",
+                "or": "Logical or",
+                "()": "Grouping"
+            },
+            "examples": [
+                "$ from type Sound where volume => 0 and volume < 6",
+                "$ from type Sound where (volume = -3 or volume = 0) and (name = \"Hello\" and name != \"Hi\")"
+            ]
+        }
+    }
+}
